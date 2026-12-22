@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>ZIP to APK Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="logo">Z<span>→</span>A</div><div><h1>ZIP to APK</h1><p>HTML Project Builder</p></div></div><span class="tag">BETA</span></header>
+<main>
+<section class="intro"><p class="eyebrow">ANDROID PROJECT TOOL</p><h2>Turn your web project<br><em>into an Android app.</em></h2><p class="muted">Upload a ZIP containing your HTML, CSS and JavaScript files. Prepare a Capacitor project and build a real APK with GitHub Actions.</p></section>
+<section class="panel">
+<div class="section-head"><div><span class="step">01</span><h3>Upload ZIP Project</h3></div><span class="hint">.zip only</span></div>
+<label class="drop" id="dropZone" for="zipFile"><div class="upload-icon">↑</div><strong>Choose ZIP file</strong><span>or drag and drop it here</span><input id="zipFile" type="file" accept=".zip,application/zip"></label>
+<div id="fileInfo" class="file-info hidden"></div>
+<div id="scanStatus" class="status muted">Waiting for project ZIP…</div>
+</section>
+<section class="panel">
+<div class="section-head"><div><span class="step">02</span><h3>App Configuration</h3></div></div>
+<div class="form-grid">
+<label>App Name<input id="appName" value="My Web App" maxlength="40"></label>
+<label>Package ID<input id="appId" value="com.example.mywebapp" maxlength="100"></label>
+<label>Version Name<input id="version" value="1.0.0"></label>
+<label>Build Type<select id="buildType"><option value="debug">Debug APK (testing)</option></select></label>
+</div>
+<p class="note">Package ID must use lowercase letters, numbers and dots, for example: com.example.myapp</p>
+</section>
+<section class="panel">
+<div class="section-head"><div><span class="step">03</span><h3>Project Check</h3></div><span id="checkBadge" class="badge">NOT CHECKED</span></div>
+<div class="checks" id="checks"><div class="check-row"><span>ZIP file</span><b>Waiting</b></div><div class="check-row"><span>index.html</span><b>Waiting</b></div><div class="check-row"><span>Project files</span><b>Waiting</b></div></div>
+</section>
+<section class="panel build-panel">
+<div class="section-head"><div><span class="step">04</span><h3>Prepare APK Build</h3></div></div>
+<p class="muted small">This creates a GitHub Actions project bundle. GitHub will compile the Android APK in the cloud; this page does not pretend a ZIP rename is an APK.</p>
+<button id="buildBtn" class="primary" disabled>Prepare Build Project <span>→</span></button>
+<div id="result" class="result hidden"></div>
+</section>
+</main>
+<footer>ZIP to APK Builder · HTML / CSS / JavaScript</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body></html>
